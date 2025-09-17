@@ -1,0 +1,272 @@
+============================================================
+
+EXCEL TECHNICAL INTERVIEW TRANSCRIPT
+
+============================================================
+
+
+Ninja: Hi there! My name is Ninja, and I'm an Excel technical interviewer.  It's great to meet you. Could you please introduce yourself?
+
+
+Candidate: Hello my name is Vishwas Mishra and currently I am pursuing my bachelor’s from Madan Mohan Malaviya University of Technology gorakhpur in Information Technology.
+Throughout my course work I have been proficient in subjects related to Numerical Computations, Data Analysis and visualization, Machine Learning, Artificial Intelligence, GenAI, Deep Learning, NLP and Computer Vision . My time at my university has not only honed my communications skills but also my management skills. I have worked on various team projects where team management and leadership skills were key skills. I also have an experience of working as an machine learning engineer intern at Terafac, Foyr, LettUs Digest, BharatTech. I think my skills perfectly aligns with the job requirements so I think I can be a perfect fit for this role. Thank you!!
+
+Ninja: Thanks for the introduction, Vishwas. It sounds like you have a strong background in data analysis and related fields.  To better understand your Excel proficiency, could you tell me a bit about your specific experience using Excel, including how frequently you use it and for what types of tasks?
+
+
+Candidate: Sure, Ninja. I’ve been using Excel quite regularly—almost on a daily basis—both in academics and during my internships.
+
+Here are some of the main ways I’ve applied it:
+
+Data Cleaning & Preparation: Removing duplicates, handling missing values, splitting/merging data with Text-to-Columns and formulas like TRIM, PROPER, SUBSTITUTE.
+
+Data Analysis: Applying functions like VLOOKUP, INDEX-MATCH, IFERROR, nested IFs, and more recently XLOOKUP. I also rely a lot on PivotTables and PivotCharts for summarizing and analyzing large datasets.
+
+Visualization & Reporting: Creating dashboards with slicers, conditional formatting, and charts to present KPIs such as sales performance or operational efficiency.
+
+Automation: Writing macros and simple VBA scripts to automate repetitive tasks like formatting reports or consolidating data from multiple sheets.
+
+Collaboration: Often, I’ve prepared Excel reports for stakeholders who prefer Excel outputs over Python scripts or SQL queries, so I’ve learned to format data for clarity and ease of interpretation.
+
+Ninja: That's a comprehensive overview of your Excel usage, Vishwas.  It sounds like you have experience with a range of functionalities, from basic data cleaning to more advanced features like macros. Let's now move to a more specific assessment.  Can you explain how you would use the VLOOKUP function in Excel, and give a specific example of a situation where you've used it?
+
+
+Candidate: Can you please explain the question more clearly
+
+
+Ninja: Sure.  Describe how the VLOOKUP function works in Excel, including its syntax and the purpose of each argument.  Then, share a real-world example where you've practically applied VLOOKUP to solve a problem or analyze data.
+
+
+Candidate: VLOOKUP helped me merge two datasets in Excel and enabled quick revenue analysis that otherwise would’ve taken a lot more manual effort.
+
+Ninja: That's a good practical application of VLOOKUP, merging datasets for analysis. Could you elaborate on the specific steps you took using the VLOOKUP function to merge the data, mentioning the arguments you used in the formula and how they related to your data?
+
+
+Candidate: Sure, let me walk you through the steps I followed in detail when I used VLOOKUP to merge the sales data with the product master data.
+
+Step 1: Identify the common key
+
+Both datasets had a Product ID column.
+
+That became my lookup_value.
+
+Step 2: Select the lookup range
+
+I placed my cursor in the Sales Transactions table next to the Product ID column (say, in column C where I wanted the price to appear).
+
+Then I wrote the VLOOKUP formula.
+
+Formula I used:
+
+=VLOOKUP(B2, Products!A2:C100, 3, FALSE)
+
+Step 3: Understand each argument
+
+B2 → This was the Product ID from the Sales Transactions table (the value I wanted to find).
+
+Products!A2:C100 → This was the table_array, covering all rows in the Product Master sheet (column A = Product ID, column B = Product Name, column C = Price).
+
+3 → This was the col_index_num. Since the price was in the 3rd column of the Product Master range, I used 3.
+
+FALSE → This ensured an exact match for the Product ID.
+
+Step 4: Apply the formula
+
+After writing the formula in the first row, I dragged it down the column to apply it to all transactions.
+
+Each row then automatically pulled the correct price from the Product Master table.
+
+Step 5: Validate the results
+
+I spot-checked a few random Product IDs by manually comparing them with the Product Master sheet to ensure the prices matched.
+
+👉 So, by clearly defining the lookup_value (Product ID), the table_array (Product Master table), the col_index_num (Price column), and range_lookup (exact match), I merged the two datasets efficiently.
+
+Ninja: Excellent, Vishwas. That was a clear and concise explanation of how you used VLOOKUP, demonstrating a good understanding of its arguments and application. Now, let's say you need to look up a value to the *left* of your lookup column.  How would you approach this situation in Excel?
+
+
+
+
+Candidate: That’s a great question. One of the main limitations of VLOOKUP is that it can only search for values to the right of the lookup column. If I need to return a value from a column to the left of the lookup column, I usually handle it in one of two ways:
+
+1. Using INDEX and MATCH (Preferred)
+
+Instead of VLOOKUP, I use a combination of INDEX and MATCH because it’s more flexible.
+
+For example, say my lookup value is in column C (Product Name), and I want to return the Product ID from column A (to the left of C).
+
+Formula:
+
+=INDEX(A2:A100, MATCH("ProductX", C2:C100, 0))
+
+
+MATCH("ProductX", C2:C100, 0) → Finds the row number where ProductX appears.
+
+INDEX(A2:A100, … ) → Returns the value from column A (Product ID) at that row.
+
+This way, I can look up values in any direction—left, right, above, or below.
+
+2. Workarounds with VLOOKUP
+
+Another option is to rearrange the columns (placing the lookup column to the left) and then apply VLOOKUP.
+
+But in real-world cases, restructuring data isn’t always practical, so I rely more on INDEX-MATCH.
+
+👉 So in practice, whenever I need to perform a lookup to the left, my go-to solution is INDEX-MATCH, since it overcomes that limitation of VLOOKUP and is more robust for dynamic datasets.
+
+Ninja: That's a great answer, Vishwas! You clearly understand the limitations of VLOOKUP and have demonstrated a good grasp of the more flexible INDEX/MATCH combination. Using INDEX/MATCH is indeed the preferred method in such scenarios. Your explanation indicates a solid intermediate level of Excel proficiency. Let's now move on to data analysis techniques. Can you explain how you would use a PivotTable to summarize and analyze a dataset?  Please provide a specific example of a situation where you have used PivotTables.
+
+
+Candidate: Sure, Ninja! PivotTables are extremely powerful for turning raw data into meaningful summaries.
+
+How I’d Use a PivotTable
+
+First, I’d select the dataset (for example, sales transactions with columns like Date, Region, Product, Sales, and Cost).
+
+Go to Insert → PivotTable, and place it in a new sheet.
+
+Drag fields into the Rows, Columns, Values, and Filters areas to structure the analysis.
+
+Example from My Experience
+
+In one of my projects, I worked on analyzing monthly sales performance:
+
+Rows: I dragged Region to see results by geographic area.
+
+Columns: I added Month to compare sales trends across time.
+
+Values: I put Sales Amount (set to SUM) to calculate total sales.
+
+Filters: I added Product Category so I could narrow the view to specific categories like Electronics or Apparel.
+
+This PivotTable instantly showed me:
+
+Which regions were consistently top-performing.
+
+Seasonal sales trends across months.
+
+How specific product categories contributed to revenue.
+
+Ninja: That's a good overview of creating and using PivotTables, Vishwas.  You've correctly identified key components like rows, columns, values, and filters.  To make your analysis more insightful, how would you use calculated fields within a PivotTable? Can you give an example?
+
+
+Candidate: Great question! Calculated fields in a PivotTable allow me to go beyond the raw data by creating new metrics directly within the PivotTable, instead of adding extra columns in the source data.
+
+How Calculated Fields Work
+
+A calculated field is a custom formula that uses the existing fields in the dataset.
+
+It is created from PivotTable Analyze → Fields, Items, & Sets → Calculated Field.
+
+The formula is applied across the entire PivotTable dynamically.
+
+Example: Profit Margin Analysis
+
+Let’s say my dataset has Sales and Cost fields. In a PivotTable summarizing sales by Region and Product:
+
+I already have SUM of Sales and SUM of Cost in the Values area.
+
+To calculate profit margin, I can add a calculated field with the formula:
+
+= (Sales - Cost) / Sales
+
+
+This creates a new column in the PivotTable showing the profit margin (%) for each region and product.
+
+Why It’s Useful
+
+Without altering the source data, I can quickly add new KPIs.
+
+It allows decision-makers to see profitability, growth rate, or ROI alongside sales and cost in a single view.
+
+For example, a product might have high sales but a low margin. The calculated field makes this visible immediately, helping identify where to optimize pricing or reduce costs.
+
+Ninja: That's a perfect explanation of calculated fields and their benefits, Vishwas. You clearly understand how to use them to derive new metrics directly within a PivotTable. This further solidifies your intermediate-level Excel skills. Let's now move to data visualization.  Can you describe the steps you would take to create a chart in Excel, and mention different chart types you're familiar with?
+
+
+Candidate: calculated fields turn PivotTables from just summaries into powerful analytical tools by letting us compute metrics directly within the table.
+
+Ninja: Yes, precisely!  Now, shifting gears to data visualization. Can you describe the steps you would take to create a chart in Excel, and mention different chart types you're familiar with?
+
+
+Candidate: Of course! Data visualization is one of the most important ways to communicate insights clearly, and Excel offers a wide variety of charting options.
+
+Steps to Create a Chart in Excel
+
+Select the Data: Highlight the dataset I want to visualize (for example, Month and Sales).
+
+Insert Chart: Go to the Insert tab → choose the chart type from the Charts group.
+
+Customize Chart Elements:
+
+Add titles, axis labels, and data labels.
+
+Use legends to differentiate categories.
+
+Apply formatting (colors, styles) for readability.
+
+Enhance with Filters/Slicers (if PivotChart): Make the chart interactive.
+
+Final Review: Ensure the chart communicates the right story—clear, not cluttered.
+
+Common Chart Types I’m Familiar With
+
+Column/Bar Charts → For comparing categories (e.g., sales by region).
+
+Line Charts → For showing trends over time (e.g., monthly revenue).
+
+Pie/Donut Charts → For displaying proportions (e.g., market share).
+
+Stacked Column/Area Charts → For visualizing part-to-whole over time.
+
+Scatter Plots → For showing correlation between two variables (e.g., advertising spend vs. sales).
+
+PivotCharts → Linked to PivotTables, dynamic for slicing and drilling into data.
+
+Combo Charts (e.g., column + line) → For dual-axis analysis (e.g., revenue vs. profit margin).
+
+Example
+
+In a sales report, I created a line chart to show monthly sales trends across a year and combined it with a bar chart showing monthly profit. This dual view made it easy for management to spot not only sales peaks but also profitability dips.
+
+Ninja: Excellent, Vishwas! That was a comprehensive overview of chart creation and the variety of chart types available in Excel. You clearly understand how to select data, insert charts, customize elements, and choose appropriate chart types for different data visualization needs. This reinforces your intermediate-level proficiency.  Let’s conclude our interview here. Thank you for your time and detailed responses.  It was a pleasure speaking with you today, and we'll be in touch soon regarding the next steps in the hiring process.
+
+
+
+============================================================
+
+PERFORMANCE EVALUATION REPORT
+
+============================================================
+
+EXCEL INTERVIEW FEEDBACK REPORT
+
+        Overall Skill Level Assessment: Intermediate
+        Overall Score: 6.7/10
+
+        SCORE BREAKDOWN:
+        - Technical Accuracy: 7.9/10
+        - Problem Solving: 5.9/10
+        - Communication: 7.2/10
+        - Excel Knowledge Breadth: 5.9/10
+        - Excel Knowledge Depth: 4.9/10
+
+        STRENGTHS:
+        - Good explanation of the formula arguments and their purpose.
+- States a clear preference for INDEX/MATCH and justifies it based on robustness and flexibility.
+- Clearly articulates a variety of Excel functionalities across different categories (cleaning, analysis, visualization, etc.)
+- Highlights practical applications like dashboard creation and automation with VBA
+- Identifies a relevant use case (merging datasets)
+
+        AREAS FOR IMPROVEMENT:
+        - The example, while practical, is fairly basic and doesn't demonstrate complex analysis.
+- Doesn't explain the function's components or limitations
+- Lacks depth in exploring more advanced PivotTable features (e.g., calculated fields, grouping, drill-down).
+- Showed no breadth or depth of charting knowledge in Excel
+- Lacks specific details on how VLOOKUP was used
+
+        RECOMMENDATIONS:
+        - Develop skills with VLOOKUP/XLOOKUP and INDEX/MATCH functions
+- Practice creating and using PivotTables for data analysis
+- Learn more advanced chart customization techniques
+        
